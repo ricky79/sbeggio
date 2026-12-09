@@ -435,6 +435,32 @@ button {
   align-items: center;
   gap: 4px;
 }
+.selettore-patrono {
+  display: flex;
+  gap: 6px;
+}
+.selettore-patrono select {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--bordo);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--testo);
+  font-size: 16px;
+}
+.giorno-festivo {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--negativo);
+  font-size: 12px;
+  font-weight: 600;
+}
+.sottotitolo-festivo {
+  color: var(--negativo);
+  font-size: 14px;
+  font-weight: 600;
+}
 .giorno-smart {
   font-size: 11px;
   font-weight: 500;

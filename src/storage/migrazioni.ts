@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Riccardo Oliosi
 
+import { patronoValido } from '../core/festivi';
 import { nuovoId } from '../core/id';
 import { dataValida } from '../core/tempo';
 import { aggiornaUscitaPrevista } from '../core/uscitaPrevista';
@@ -125,6 +126,7 @@ export function normalizzaImpostazioni(v: unknown): Impostazioni {
       pranzoMinuti: intIn(a.pranzoMinuti, 1, 240) ?? p.avvisi.pranzoMinuti,
     };
   }
+  imp.santoPatrono = patronoValido(v.santoPatrono);
   if (isObj(v.ufficio)) {
     const { lat, lon } = v.ufficio;
     if (typeof lat === 'number' && typeof lon === 'number' && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {

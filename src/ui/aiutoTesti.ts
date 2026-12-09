@@ -320,6 +320,16 @@ export function vociAiuto(imp: Impostazioni): VoceAiuto[] {
         'Per un giorno diverso (es. venerdì corto) togli la spunta e scegli le ore. 00:00 significa giorno libero: tutto ciò che lavori è straordinario.',
       ],
     },
+    {
+      id: 'festivi',
+      sezione: 'Come si calcola',
+      domanda: 'Cosa succede se lavoro in un giorno festivo?',
+      testo: [
+        'Nei festivi le ore dovute sono zero, come in un giorno libero: tutto quello che lavori è straordinario e non serve mai un permesso, nemmeno se esci dopo poco.',
+        'Sbeggio conosce i festivi nazionali: Capodanno, Epifania, Lunedì dell\'Angelo, 25 aprile, 1° maggio, 2 giugno, Ferragosto, Ognissanti, Immacolata, Natale e Santo Stefano. Il santo patrono del tuo comune lo imposti in Impostazioni → Orario di lavoro → Festivi.',
+        'In Oggi il festivo è scritto sotto la data, nello Storico il giorno ha l\'etichetta "Festivo". Vale anche per i giorni già registrati: lo Storico li ricalcola.',
+      ],
+    },
 
     // --- Correggere gli errori
     {
