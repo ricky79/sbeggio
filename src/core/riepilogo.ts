@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Riccardo Oliosi
 
+import { festivo } from './festivi';
 import { calcolaGiornata } from './calcolo';
 import { haContenuto } from './giornata';
 import { straordinarioABlocchi } from './permessi';
@@ -32,6 +33,8 @@ export interface GiornoRiepilogo {
   smart: boolean;
   /** Giornata di ferie. */
   ferie: boolean;
+  /** Nome del festivo (ore dovute 0), o null nei giorni feriali. */
+  festivo: string | null;
   /** Orario di uscita reale (ultima uscita) e quello a cui si sarebbe dovuti uscire, se noti. */
   uscita: number | null;
   uscitaPrevista: number | null;
@@ -74,14 +77,21 @@ export function riepilogoMese(
       data: g.data,
       smart: g.luogo === 'smart' && g.ferie !== true,
       ferie: g.ferie === true,
+      festivo: festivo(g.data, imp.santoPatrono),
       uscita: uscitaReale(g),
       risultato: calcolaGiornata(g, imp, g.data === oggi.data ? oggi.minuti : null),
     }))
     .map((x) => ({
       ...x,
       ore: oreGiorno(x.risultato),
-      // Giornata in corso: quella calcolata adesso; chiusa: quella salvata alla chiusura.
-      uscitaPrevista: x.risultato.stato === 'CHIUSA' ? (giornate[x.data]!.uscitaPrevista ?? null) : x.risultato.uscitaPrevista,
+      // Giornata in corso: quella calcolata adesso; chiusa: quella salvata alla chiusura. Senza ore dovute
+      // (festivo, giorno libero) non c'è un'ora a cui si doveva uscire.
+      uscitaPrevista:
+        x.risultato.dovuti === 0
+          ? null
+          : x.risultato.stato === 'CHIUSA'
+            ? (giornate[x.data]!.uscitaPrevista ?? null)
+            : x.risultato.uscitaPrevista,
     }));
 
   let lavoro = 0;

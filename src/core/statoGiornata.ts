@@ -138,8 +138,12 @@ export interface AzioniDisponibili {
  * Azioni principali e secondarie in base allo stato.
  * `pausaFatta` include la pausa scalata da un permesso a ridosso del pranzo.
  * `primaDelPranzo`: la fascia pranzo non è ancora iniziata, quindi si esce solo in permesso (o in sigaretta).
+ * `giornoLibero`: zero ore dovute (festivo o giorno libero), quindi niente permessi: si esce quando si vuole e
+ * tutto il lavoro è straordinario. Restano l'uscita e la pausa (che non conta come lavoro).
  */
-export function azioniDisponibili(stato: StatoGiornata, pausaFatta: boolean, primaDelPranzo = false): AzioniDisponibili {
+export function azioniDisponibili(stato: StatoGiornata, pausaFatta: boolean, primaDelPranzo = false, giornoLibero = false): AzioniDisponibili {
+  if (giornoLibero && stato === 'NON_INIZIATA') return { principali: ['ENTRATA'], secondarie: [] };
+  if (giornoLibero && stato === 'AL_LAVORO') return { principali: ['USCITA'], secondarie: ['INIZIO_PAUSA'] };
   switch (stato) {
     case 'NON_INIZIATA':
       return { principali: ['ENTRATA'], secondarie: ['PERMESSO_INIZIO_GIORNATA'] };

@@ -138,6 +138,8 @@ export interface Impostazioni {
   avvisi: Avvisi;
   /** Posizione dell'ufficio, per proporre casa o sede all'apertura; null = non impostata. */
   ufficio: Coordinate | null;
+  /** Santo patrono del comune, 'MM-DD': festivo come quelli nazionali. null = nessuno. */
+  santoPatrono: string | null;
 }
 
 export const IMPOSTAZIONI_PREDEFINITE: Impostazioni = {
@@ -150,6 +152,7 @@ export const IMPOSTAZIONI_PREDEFINITE: Impostazioni = {
   tipoSigaretta: 'normale',
   pausaBreve: 'base',
   ufficio: null,
+  santoPatrono: null,
   avvisi: { uscita: true, sigaretta: true, sigarettaAnticipo: 2, pranzo: true, pranzoMinuti: 30 },
 };
 
