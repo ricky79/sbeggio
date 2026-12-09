@@ -19,6 +19,15 @@ export interface Novita {
 
 export const NOVITA: readonly Novita[] = [
   {
+    versione: '2.18.0',
+    data: '2026-12-09',
+    voci: [
+      'Festivi: nei giorni di festa nazionale le ore dovute sono zero, quindi quello che lavori è tutto straordinario e non ti viene più chiesto un permesso. Oggi e lo Storico li indicano come "Festivo".',
+      'Puoi aggiungere il santo patrono del tuo comune in Impostazioni → Orario di lavoro → Festivi.',
+      'Nei giorni senza ore dovute (festivi e giorni liberi) restano solo Entrata, Uscita e la pausa pranzo: niente più "Esco in permesso" o "Uscita anticipata".',
+    ],
+  },
+  {
     versione: '2.17.0',
     data: '2026-11-18',
     voci: [

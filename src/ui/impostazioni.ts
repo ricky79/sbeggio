@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Riccardo Oliosi
 
+import { patronoValido } from '../core/festivi';
 import { NOMI_GIORNI } from '../core/tempo';
 import { nomePausaMinuscolo } from '../core/pausaBreve';
 import { URL_INFORMAZIONI } from '../core/segnalazione';
@@ -222,6 +223,39 @@ function sezioneTagNfc(): HTMLElement {
   return blocco;
 }
 
+const MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+
+/** Giorno e mese del santo patrono ('MM-DD'), oppure nessuno. */
+function selettorePatrono(attuale: string | null): HTMLElement {
+  const giorno = el(
+    'select',
+    { 'aria-label': 'Giorno del santo patrono' },
+    el('option', { value: '' }, '–'),
+    Array.from({ length: 31 }, (_, i) => el('option', { value: String(i + 1).padStart(2, '0') }, String(i + 1))),
+  );
+  const mese = el(
+    'select',
+    { 'aria-label': 'Mese del santo patrono' },
+    el('option', { value: '' }, 'nessuno'),
+    MESI.map((m, i) => el('option', { value: String(i + 1).padStart(2, '0') }, m)),
+  );
+  if (attuale) {
+    mese.value = attuale.slice(0, 2);
+    giorno.value = attuale.slice(3);
+  }
+  const cambia = () => {
+    // A metà scelta (solo il giorno o solo il mese) o con una data impossibile non si salva niente.
+    if (!!giorno.value !== !!mese.value) return;
+    const valore = giorno.value ? patronoValido(`${mese.value}-${giorno.value}`) : null;
+    if (giorno.value && !valore) return;
+    store.modificaImpostazioni((i) => void (i.santoPatrono = valore));
+    salvato();
+  };
+  giorno.addEventListener('change', cambia);
+  mese.addEventListener('change', cambia);
+  return el('div', { class: 'selettore-patrono' }, giorno, mese);
+}
+
 const OPZIONI_TEMA: [PreferenzaTema, string][] = [
   ['auto', 'Automatico'],
   ['chiaro', 'Chiaro'],
@@ -394,6 +428,15 @@ export function vistaImpostazioni(adesso: Adesso, nav: NavImpostazioni): HTMLEle
         ),
         el('p', { class: 'nota', id: 'imp-ore-per-giorno' }, 'Per giorno della settimana (togli "predefinito" per un valore diverso, 00:00 = giorno libero):'),
         righeGiorni,
+      ),
+      scheda(
+        'Festivi',
+        el(
+          'p',
+          { class: 'nota' },
+          'Nei festivi nazionali (Capodanno, Epifania, Pasquetta, 25 aprile, 1° maggio, 2 giugno, Ferragosto, Ognissanti, Immacolata, Natale, Santo Stefano) le ore dovute sono zero: quello che lavori è straordinario.',
+        ),
+        riga('Santo patrono', selettorePatrono(imp.santoPatrono), 'il festivo del tuo comune, ogni anno', 'santo-patrono'),
       ),
       scheda(
         'Inizio conteggio',

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Riccardo Oliosi
 
+import { festivo } from './festivi';
 import { INIZIO_PAUSA_OBBLIGATORIA, pausaObbligatoria } from './pausaObbligatoria';
 import { permessoABlocchi } from './permessi';
 import { permessoSigaretta } from './sigaretta';
@@ -25,8 +26,9 @@ interface Intervallo {
   rientroReale?: number;
 }
 
-/** Minuti dovuti per la data indicata secondo le impostazioni. */
+/** Minuti dovuti per la data indicata secondo le impostazioni: 0 nei festivi (tutto il lavoro è straordinario). */
 export function minutiDovuti(data: string, imp: Impostazioni): number {
+  if (festivo(data, imp.santoPatrono)) return 0;
   const v = imp.minutiDovuti.perGiorno[giornoSettimana(data)];
   return v ?? imp.minutiDovuti.predefinito;
 }

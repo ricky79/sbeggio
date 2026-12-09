@@ -21,7 +21,7 @@ export function azioneTag(
   pranzo: { inizio: number; fine: number },
 ): AzioneTag | null {
   if (sigaretta) return 'RIENTRO_SIGARETTA';
-  const { principali } = azioniDisponibili(r.stato, r.pausaFatta, minuti < pranzo.inizio);
+  const { principali } = azioniDisponibili(r.stato, r.pausaFatta, minuti < pranzo.inizio, r.dovuti === 0);
   if (principali.length > 1) return 'SIGARETTA_O_PERMESSO';
   const primaria = principali[0] ?? null;
   // Alle 17:30 senza pausa il pulsante dice ancora "Inizio pausa": col tag non si indovina, si chiede.

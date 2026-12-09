@@ -16,6 +16,7 @@ import { controlloLuogo } from './luogo';
 import { impostaFerie, schedaFerie } from './ferie';
 import { ICONA_FERIE } from './simboli';
 import { haTimbrature } from '../core/giornata';
+import { festivo } from '../core/festivi';
 import {
   confermaRipartizione,
   editorEvento,
@@ -41,6 +42,7 @@ export function vistaGiorno(data: string, adesso: Adesso, onIndietro: (() => voi
   const analisi = analizzaGiornata(giornata);
   // In ferie senza timbrature: solo la scheda delle ferie, niente pulsanti di timbratura.
   const soloFerie = giornata.ferie === true && !haTimbrature(giornata);
+  const nomeFestivo = festivo(data, store.impostazioni.santoPatrono);
 
   return el(
     'section',
@@ -52,7 +54,14 @@ export function vistaGiorno(data: string, adesso: Adesso, onIndietro: (() => voi
       el(
         'div',
         { class: 'intestazione-riga' },
-        el('div', {}, el('h1', {}, oggi ? 'Oggi' : 'Giornata'), el('p', { class: 'sottotitolo' }, formattaDataLunga(data))),
+        el(
+          'div',
+          {},
+          el('h1', {}, oggi ? 'Oggi' : 'Giornata'),
+          el('p', { class: 'sottotitolo' }, formattaDataLunga(data)),
+          // Festivo: ore dovute 0, quello che si lavora è straordinario (mai permessi).
+          nomeFestivo ? el('p', { class: 'sottotitolo sottotitolo-festivo' }, `${nomeFestivo} · festivo, ogni ora è straordinario`) : null,
+        ),
         giornata.ferie ? null : controlloLuogo(data),
       ),
     ),
@@ -174,7 +183,7 @@ function boxProblemi(problemi: string[]): HTMLElement {
 
 function pulsantiAzione(data: string, r: RisultatoGiornata, adesso: number): HTMLElement {
   const primaDelPranzo = adesso < store.impostazioni.pranzo.inizio;
-  const { principali, secondarie } = azioniDisponibili(r.stato, r.pausaFatta, primaDelPranzo);
+  const { principali, secondarie } = azioniDisponibili(r.stato, r.pausaFatta, primaDelPranzo, r.dovuti === 0);
   const tutte = [...principali, ...secondarie];
   const etichetta = (a: Azione) => etichettaAzione(a, store.impostazioni.pausaBreve);
   const grandi = principali.map((a) =>
@@ -406,10 +415,11 @@ function timeline(
       'div',
       { class: 'riga-pulsanti' },
       el('button', { type: 'button', class: 'btn btn-secondario', onclick: () => void editorEvento(data, null, minutiProposti) }, '+ Aggiungi timbratura'),
-      giornata.permessoInizioMinuti === 0
+      // Nei festivi e nei giorni liberi non c'è niente da coprire con un permesso.
+      giornata.permessoInizioMinuti === 0 && r.dovuti > 0
         ? el('button', { type: 'button', class: 'btn btn-secondario', onclick: () => void editorPermessoInizio(data, null) }, '+ Permesso inizio giornata')
         : null,
-      pianificato === 0 && r.stato !== 'CHIUSA'
+      pianificato === 0 && r.stato !== 'CHIUSA' && r.dovuti > 0
         ? el('button', { type: 'button', class: 'btn btn-secondario', onclick: () => void editorPermessoUscita(data) }, '+ Permesso in uscita')
         : null,
       // Un giorno off: solo se non si è ancora timbrato (con le timbrature, per toglierle).

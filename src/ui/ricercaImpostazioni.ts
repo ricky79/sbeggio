@@ -60,6 +60,7 @@ const VOCI: readonly Voce[] = [
   { id: 'collega-dispositivo', nome: 'Collega un dispositivo', pagina: 'dispositivi', sinonimi: 'computer pc qr web sito ufficio scarica collega' },
   { id: 'ore-predefinite', nome: 'Ore dovute predefinite', pagina: 'orario', sinonimi: 'orario giornaliero ore al giorno contratto' },
   { id: 'ore-per-giorno', nome: 'Ore per giorno della settimana', pagina: 'orario', sinonimi: 'lunedì martedì mercoledì giovedì venerdì sabato domenica giorno libero part time' },
+  { id: 'santo-patrono', nome: 'Santo patrono', pagina: 'orario', sinonimi: 'festivi festa comune vacanza rosso natale pasquetta' },
   { id: 'inizio-conteggio', nome: 'Inizio conteggio', pagina: 'orario', sinonimi: 'orario minimo entrata presto' },
   { id: 'inizio-pranzo', nome: 'Inizio fascia pranzo', pagina: 'pause', sinonimi: 'pausa orario mensa' },
   { id: 'fine-pranzo', nome: 'Fine fascia pranzo', pagina: 'pause', sinonimi: 'pausa orario mensa' },

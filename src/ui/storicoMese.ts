@@ -65,7 +65,7 @@ function schedaGiorni(rm: RiepilogoMese, oggi: string, apriGiorno?: (data: strin
       : el(
           'ul',
           { class: 'elenco-giorni' },
-          rm.giorni.map(({ data, smart, risultato: r, ore, uscita, uscitaPrevista }) => {
+          rm.giorni.map(({ data, smart, festivo, risultato: r, ore, uscita, uscitaPrevista }) => {
             const ferie = r.ferie > 0 && !r.daCorreggere;
             const inCorso = !ferie && data === oggi && r.stato !== 'CHIUSA';
             const mancano = !inCorso && !r.daCorreggere && r.saldo < 0 ? -r.saldo : 0;
@@ -85,6 +85,7 @@ function schedaGiorni(rm: RiepilogoMese, oggi: string, apriGiorno?: (data: strin
                 { class: 'giorno-data' },
                 el('span', { class: 'giorno-data-testo' }, formattaDataBreve(data)),
                 smart ? el('span', { class: 'giorno-smart', title: 'Da casa (smart)' }, iconaCasa(), 'Smart') : null,
+                festivo ? el('span', { class: 'giorno-festivo', title: `Festivo: ${festivo}` }, 'Festivo') : null,
               ),
               cella('Lavoro', ore.lavoro),
               cella('Straord.', ore.straordinario, 'positivo'),
