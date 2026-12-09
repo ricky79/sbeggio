@@ -37,6 +37,9 @@
     "qrcode-generator": "^2.0.4"
   },
   "overrides": {
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "tar": "^8.1.5",
+    "glob": "^15.0.3",
+    "minimatch": "^11.0.8"
   }
 }
